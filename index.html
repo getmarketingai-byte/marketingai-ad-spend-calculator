@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad Spend Calculator — Expected Leads & Revenue | MarketingAI</title>
+  <meta name="description" content="Free Ad Spend Calculator. Input your budget, CPC, and conversion rate to calculate expected leads and revenue from your ad spend.">
+  <meta property="og:title" content="Ad Spend Calculator — Allocate Your Marketing Budget | MarketingAI">
+  <meta property="og:description" content="Free Ad Spend Calculator. Input your total budget and see how to allocate it across ad platforms for maximum ROI.">
+  <meta property="og:type" content="website">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q8MGZ47BC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2Q8MGZ47BC');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076137753154472"
+      crossorigin="anonymous"></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.6; }
+    header { background: #1a1a2e; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    header .logo { font-weight: 700; font-size: 1.1rem; color: #fff; text-decoration: none; }
+    header .logo span { color: #6c63ff; }
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); color: #fff; padding: 60px 24px 48px; text-align: center; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero p { font-size: 1.1rem; opacity: 0.85; max-width: 520px; margin: 0 auto; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin: -28px auto 32px; }
+    .calc-section h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; color: #1a1a2e; }
+    .input-group { margin-bottom: 20px; }
+    .input-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: #444; }
+    .input-group input[type="number"] { width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1.05rem; transition: border-color 0.2s; outline: none; }
+    .input-group input[type="number"]:focus { border-color: #6c63ff; }
+    .calc-btn { width: 100%; padding: 14px; background: #6c63ff; color: #fff; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+    .calc-btn:hover { background: #574fd6; }
+    .calc-btn:active { transform: scale(0.99); }
+    .result-box { margin-top: 24px; padding: 24px; border-radius: 10px; background: #f3f1ff; border-left: 4px solid #6c63ff; display: none; }
+    .result-box.show { display: block; }
+    .allocation-table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+    .allocation-table th { text-align: left; padding: 12px; background: #1a1a2e; color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .allocation-table td { padding: 12px; border-bottom: 1px solid #f0f0f0; font-size: 0.95rem; }
+    .allocation-table tr:nth-child(even) td { background: #f8f9fa; }
+    .allocation-table .amount { font-weight: 700; color: #1a1a2e; }
+    .allocation-table .percent { color: #666; font-size: 0.85rem; }
+    .total-row { font-weight: 700; background: #f3f1ff !important; }
+    .error-msg { color: #dc2626; font-size: 0.9rem; margin-top: 10px; display: none; }
+    .error-msg.show { display: block; }
+    .helper-text { font-size: 0.82rem; color: #666; margin-top: 4px; }
+    .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px; }
+    .result-stat { background: #fff; border-radius: 8px; padding: 16px; text-align: center; border: 1px solid #e0e0e0; }
+    .result-stat .stat-value { font-size: 1.5rem; font-weight: 800; color: #6c63ff; }
+    .result-stat .stat-label { font-size: 0.8rem; color: #666; margin-top: 4px; }
+    .allocation-table-wrapper { margin-top: 8px; }
+    .result-disclaimer { font-size: 0.78rem; color: #888; margin-top: 16px; font-style: italic; }
+    .optin-card { background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin: 0 auto 32px; text-align: center; }
+    .optin-card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .optin-card p { color: #666; font-size: 0.95rem; margin-bottom: 20px; }
+    .optin-form .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .optin-form input[type="email"] { flex: 1 1 220px; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+    .optin-form input[type="email"]:focus { border-color: #6c63ff; }
+    .optin-form .submit-btn { flex: 0 0 auto; padding: 12px 20px; background: #6c63ff; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+    .optin-form .submit-btn:hover { background: #574fd6; }
+    .consent-row { margin-top: 12px; display: flex; align-items: flex-start; gap: 8px; text-align: left; }
+    .consent-row input[type="checkbox"] { margin-top: 3px; accent-color: #6c63ff; width: 16px; height: 16px; flex-shrink: 0; }
+    .consent-row label { font-size: 0.82rem; color: #666; }
+    .optin-success { display: none; color: #065f46; background: #d1fae5; border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-weight: 600; }
+    .optin-success.show { display: block; }
+    .optin-error { display: none; color: #991b1b; font-size: 0.85rem; margin-top: 8px; }
+    .optin-error.show { display: block; }
+    .optin-error-msg { display: none; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+    .optin-error-msg.show { display: block; }
+    .optin-error-msg strong { display: block; margin-bottom: 4px; font-weight: 600; }
+    .optin-success-msg { display: none; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+    .optin-success-msg.show { display: block; }
+    .optin-success-msg strong { display: block; margin-bottom: 4px; font-weight: 600; }
+    .message-dismiss { background: none; border: none; color: inherit; cursor: pointer; text-decoration: underline; font-size: 12px; margin-top: 8px; padding: 0; }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-loading { display: inline-block; margin-left: 8px; vertical-align: middle; }
+    .btn-loading.hidden { display: none; }
+    .spinner { display: inline-block; animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .cta-card { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 32px; color: #fff; text-align: center; margin: 0 auto 40px; }
+    .cta-card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .cta-card p { opacity: 0.85; margin-bottom: 24px; font-size: 0.95rem; }
+    .cta-card .price-tag { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .cta-card .price-tag span { font-size: 1rem; font-weight: 400; opacity: 0.7; }
+    .cta-btn { display: inline-block; padding: 14px 32px; background: #6c63ff; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: background 0.2s, transform 0.1s; }
+    .cta-btn:hover { background: #574fd6; transform: translateY(-1px); }
+    .cta-card .disclaimer { font-size: 0.78rem; opacity: 0.55; margin-top: 14px; }
+    .explainer { background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin: 0 auto 32px; }
+    .explainer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .explainer p { color: #444; margin-bottom: 12px; font-size: 0.95rem; }
+    .explainer p:last-child { margin-bottom: 0; }
+    footer { background: #1a1a2e; color: rgba(255,255,255,0.5); text-align: center; padding: 24px; font-size: 0.82rem; }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: #fff; }
+    @media (max-width: 500px) { .card, .optin-card, .cta-card, .explainer { border-radius: 0; } }
+    .tools-footer { background: #1a1a2e; color: #fff; padding: 40px 24px; margin-top: 60px; border-top: 1px solid #2d3561; }
+    .footer-container { max-width: 720px; margin: 0 auto; }
+    .footer-section h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .footer-section p { opacity: 0.8; margin-bottom: 24px; font-size: 0.95rem; }
+    .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .footer-links a { display: block; padding: 12px 16px; background: #16213e; border: 1px solid #2d3561; border-radius: 8px; color: #6c63ff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease; text-align: center; }
+    .footer-links a:hover { background: #0f3460; border-color: #6c63ff; color: #fff; transform: translateY(-2px); }
+    .footer-divider { height: 1px; background: #2d3561; margin: 24px 0; }
+    .footer-bottom { text-align: center; }
+    .footer-credit { opacity: 0.6; font-size: 0.85rem; }
+    @media (max-width: 640px) { .tools-footer { padding: 24px 16px; margin-top: 40px; } .footer-section h3 { font-size: 1.2rem; } .footer-links { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="https://marketing-ai-psi-nine.vercel.app/" class="logo">Marketing<span>AI</span></a>
+</header>
+
+<div class="hero">
+  <h1>Ad Spend Calculator — Expected Leads & Revenue</h1>
+  <p>Input your budget, cost per click, and conversion rate to see how many leads and revenue you can expect from your ad spend.</p>
+</div>
+
+<div class="container">
+
+  <div class="card" style="margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;">
+    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:12px;color:#1a1a2e;">How to use</h2>
+    <ol style="margin-left:18px;color:#444;font-size:0.95rem;line-height:1.8;">
+      <li>Enter your total monthly ad budget</li>
+      <li>Enter your average cost per click (CPC)</li>
+      <li>Enter your conversion rate percentage</li>
+      <li>Enter your average deal value</li>
+      <li>Click calculate to see expected leads, revenue, and ROI</li>
+    </ol>
+  </div>
+
+  <div class="card calc-section" style="margin-top:0;border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid #f0f0f0;">
+    <h2>Calculate Expected Leads & Revenue</h2>
+
+    <div class="input-group">
+      <label for="budget">Total Monthly Ad Budget ($)</label>
+      <input type="number" id="budget" min="10" step="10" placeholder="e.g. 5000" inputmode="decimal">
+    </div>
+
+    <div class="input-group">
+      <label for="cpc">Cost Per Click (CPC) ($)</label>
+      <input type="number" id="cpc" min="0.01" step="0.01" placeholder="e.g. 2.50" inputmode="decimal">
+    </div>
+
+    <div class="input-group">
+      <label for="convRate">Conversion Rate (%)</label>
+      <input type="number" id="convRate" min="0.1" max="100" step="0.1" placeholder="e.g. 5" inputmode="decimal">
+      <p class="helper-text">Average percentage of clicks that convert to leads</p>
+    </div>
+
+    <div class="input-group">
+      <label for="dealValue">Average Deal Value ($)</label>
+      <input type="number" id="dealValue" min="1" step="1" placeholder="e.g. 500" inputmode="decimal">
+      <p class="helper-text">Average revenue per closed deal or customer</p>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">Calculate Leads & Revenue</button>
+
+    <div class="error-msg" id="error-msg">Please enter valid values for all fields.</div>
+
+    <div class="result-box" id="result-box">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;">Expected Results</h3>
+      <div class="result-stats" id="result-stats"></div>
+      <div class="allocation-table-wrapper">
+        <h4 style="font-size:0.9rem;font-weight:600;margin:16px 0 8px;color:#444;">Recommended Allocation</h4>
+        <table class="allocation-table" id="allocation-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Percentage</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="result-disclaimer">Estimates based on AU digital marketing benchmarks. Actual results vary by industry, targeting, and execution.</p>
+    </div>
+  </div>
+
+  <div class="explainer">
+    <h2>How to Use This Calculator</h2>
+    <p>Enter your monthly ad budget, your average cost per click (CPC), and your typical conversion rate to see how many leads you can generate and what that means for your pipeline.</p>
+    <p><strong>Where to find these numbers:</strong></p>
+    <ul style="margin-left:20px;margin-bottom:12px;color:#444;font-size:0.95rem;">
+      <li><strong>Ad Budget</strong> — Your total monthly spend across all ad platforms.</li>
+      <li><strong>CPC</strong> — Average cost per click from your ad platform analytics. Google Ads shows this in the Keywords tab.</li>
+      <li><strong>Conversion Rate</strong> — Leads divided by clicks. If 100 people clicked and 5 became leads, your rate is 5%.</li>
+    </ul>
+    <p>The platform allocation shown is a starting point based on AU benchmarks. Adjust based on your specific industry and target audience.</p>
+  </div>
+
+  <div class="cta-card">
+    <h2>Want a Custom Marketing System Built for You?</h2>
+    <p>MarketingAI configures your content engine, outbound sequence, and email nurture — delivered in under a week. One-time setup: $149 AUD.</p>
+    <div class="price-tag">$149 AUD <span>one-time setup</span></div>
+    <a href="https://buy.stripe.com/cNi8wR0wZd8lePh01cbsc00" class="cta-btn">Get Your Marketing System</a>
+    <div class="disclaimer">Outcomes vary by business, market, and execution consistency.</div>
+  </div>
+
+  <footer>
+    <p>2026 MarketingAI — Australian small businesses only. Results are indicative. Marketing outcomes are not guaranteed.</p>
+  </footer>
+
+  <footer class="tools-footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Explore Our Marketing Tools</h3>
+        <p>Optimize every aspect of your marketing strategy with our free calculators and tools.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://email-open-rate.vercel.app/">→ Email Open Rate Calculator</a>
+        <a href="https://roi-calculator-swart-one.vercel.app/">→ Marketing ROI Calculator</a>
+        <a href="https://roas-calc.vercel.app/">→ ROAS Calculator</a>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p class="footer-credit">Part of the <strong>MarketingAI</strong> toolkit — Free marketing tools for Australian businesses</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  function calculate() {
+    var budgetEl = document.getElementById('budget');
+    var cpcEl = document.getElementById('cpc');
+    var convRateEl = document.getElementById('convRate');
+    var dealValueEl = document.getElementById('dealValue');
+    var errorMsg = document.getElementById('error-msg');
+    var resultBox = document.getElementById('result-box');
+    var allocationTable = document.getElementById('allocation-table');
+    var resultStats = document.getElementById('result-stats');
+
+    var budget = parseFloat(budgetEl.value);
+    var cpc = parseFloat(cpcEl.value);
+    var convRate = parseFloat(convRateEl.value);
+    var dealValue = parseFloat(dealValueEl.value);
+
+    if (isNaN(budget) || isNaN(cpc) || isNaN(convRate) || isNaN(dealValue) || budget <= 0 || cpc <= 0 || convRate <= 0 || dealValue <= 0) {
+      errorMsg.classList.add('show');
+      resultBox.classList.remove('show');
+      return;
+    }
+
+    errorMsg.classList.remove('show');
+
+    var clicks = budget / cpc;
+    var leads = Math.round(clicks * (convRate / 100));
+    var revenue = leads * dealValue;
+    var roi = ((revenue - budget) / budget) * 100;
+    var cpl = budget / leads;
+    var roas = revenue / budget;
+
+    resultStats.innerHTML = '<div class="result-stat"><div class="stat-value">' + Math.round(clicks).toLocaleString('en-AU') + '</div><div class="stat-label">Total Clicks</div></div>' +
+      '<div class="result-stat"><div class="stat-value">' + leads.toLocaleString('en-AU') + '</div><div class="stat-label">Expected Leads</div></div>' +
+      '<div class="result-stat"><div class="stat-value">' + Math.round(cpl).toLocaleString('en-AU', {minimumFractionDigits:2,maximumFractionDigits:2}) + '</div><div class="stat-label">Cost Per Lead</div></div>' +
+      '<div class="result-stat"><div class="stat-value">$' + revenue.toLocaleString('en-AU', {minimumFractionDigits:0,maximumFractionDigits:0}) + '</div><div class="stat-label">Est. Revenue</div></div>' +
+      '<div class="result-stat"><div class="stat-value">' + roi.toFixed(0) + '%</div><div class="stat-label">ROI Estimate</div></div>' +
+      '<div class="result-stat"><div class="stat-value">' + roas.toFixed(1) + 'x</div><div class="stat-label">ROAS</div></div>';
+
+    var allocations = [
+      { name: 'Google Ads (Search + Display)', percent: 40 },
+      { name: 'Meta (Facebook + Instagram)', percent: 35 },
+      { name: 'LinkedIn Ads', percent: 15 },
+      { name: 'Other (TikTok, etc.)', percent: 10 }
+    ];
+
+    var tbody = allocationTable.querySelector('tbody');
+    tbody.innerHTML = '';
+
+    allocations.forEach(function(platform) {
+      var amount = (budget * platform.percent / 100);
+      var row = document.createElement('tr');
+      row.innerHTML = '<td>' + platform.name + '</td><td class="percent">' + platform.percent + '%</td><td class="amount">$' + amount.toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + '</td>';
+      tbody.appendChild(row);
+    });
+
+    var totalRow = document.createElement('tr');
+    totalRow.className = 'total-row';
+    totalRow.innerHTML = '<td><strong>Total</strong></td><td class="percent">100%</td><td class="amount">$' + budget.toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + '</td>';
+    tbody.appendChild(totalRow);
+
+    resultBox.classList.add('show');
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && (document.activeElement.id === 'budget' || document.activeElement.id === 'cpc' || document.activeElement.id === 'convRate' || document.activeElement.id === 'dealValue')) {
+      calculate();
+    }
+  });
+</script>
+
+</body>
+</html>
